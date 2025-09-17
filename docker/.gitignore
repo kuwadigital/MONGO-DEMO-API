@@ -1,0 +1,3 @@
+###> docker ###
+/.env*.local
+###< symfony/framework-bundle ###

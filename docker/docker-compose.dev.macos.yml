@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  web-service:
+    volumes:
+      - web-appdata:${APACHE_APP_PATH}:nocopy
+      - web-modulesdata:${APACHE_MODULES_PATH}:nocopy
+      - web-composerdata:/var/www/.composer:nocopy
+
+volumes:
+  web-appdata:
+    external:
+      name: "${MAGICSYNC_CONTAINERNAME}-web"
+  web-modulesdata:
+    external:
+      name: "${MAGICSYNC_CONTAINERNAME}-web-modules"
+  web-composerdata:
+    external:
+      name: "${MAGICSYNC_CONTAINERNAME}-web-composer"

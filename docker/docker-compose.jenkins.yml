@@ -1,0 +1,14 @@
+version: "3.7"
+
+services:
+  web-service:
+    build:
+      target: dev
+
+  mariadb-service:
+    build:
+      target: dev
+
+  mongodb-service:
+    build:
+      target: dev

@@ -1,0 +1,21 @@
+version: "2"
+syncs:
+  ${MAGICSYNC_CONTAINERNAME}-web:
+    notify_terminal: true
+    src: '${PROJECT_SRC}'
+    sync_excludes: ['.git', '.idea']
+    sync_userid: '${USER_UID}'
+    sync_groupid: '${USER_GID}'
+
+  ${MAGICSYNC_CONTAINERNAME}-web-modules:
+    notify_terminal: true
+    src: '${MODULES_SRC}'
+    sync_excludes: [ '.git' ]
+    sync_userid: '${USER_UID}'
+    sync_groupid: '${USER_GID}'
+
+  ${MAGICSYNC_CONTAINERNAME}-web-composer:
+    notify_terminal: true
+    src: '${HOME}/.composer'
+    sync_userid: '${USER_UID}'
+    sync_groupid: '${USER_GID}'

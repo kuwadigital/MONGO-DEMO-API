@@ -1,0 +1,47 @@
+version: "3.7"
+
+services:
+  web-service:
+    build:
+      context: ./apache-php
+      target: prod
+      args:
+        - DOCKER_REPO_URL=${PRIVATE_DOCKER_REPO_URL}
+        - DOCKERIMAGE=${APACHE_DOCKERIMAGE}
+    env_file:
+      - .env
+    environment:
+      APACHE_WWW_DATA_UID: ${USER_UID}
+      APACHE_WWW_DATA_GID: ${USER_GID}
+      XDEBUG_ENABLED: ${APACHE_XDEBUG_ENABLED}
+    volumes:
+      - ${PROJECT_SRC}:${APACHE_APP_PATH}:cached
+      - ${HOME}/.composer:/var/www/.composer:cached
+      - ${HOME}/.ssh:/var/www/.ssh:ro
+    working_dir: ${APACHE_APP_PATH}
+    depends_on:
+      - ${MONGO_SERVICE}
+    extra_hosts:
+      - "${DOCKER_HOSTNAME}:host-gateway"
+
+  mariadb-service:
+    build:
+      context: ./mariadb
+      target: prod
+      args:
+        - DOCKER_REPO_URL=${PRIVATE_DOCKER_REPO_URL}
+        - DOCKERIMAGE=${MYSQL_DOCKERIMAGE}
+    env_file:
+      - .env
+    restart: "no" #always
+
+  mongodb-service:
+    build:
+      context: ./mongodb
+      target: prod
+      args:
+        - DOCKER_REPO_URL=${PRIVATE_DOCKER_REPO_URL}
+        - DOCKERIMAGE=${MONGO_DOCKERIMAGE}
+    env_file:
+      - .env
+    restart: "no" #always

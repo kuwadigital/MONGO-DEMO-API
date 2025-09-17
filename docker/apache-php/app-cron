@@ -1,0 +1,4 @@
+MAILTO=''
+SHELL='/bin/bash'
+
+#*/5 * * * * www-data /usr/local/bin/php /var/www/html/current/bin/console maintenance >> /var/www/html/app-data/var/logs/cron.log 2>&1
